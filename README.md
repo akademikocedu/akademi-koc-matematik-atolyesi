@@ -12,11 +12,11 @@
 
 Aynı uygulama sürümü, çalışma kodu, konu sırası, seviye ve soru sayısı aynı soruları üretir. Böylece öğretmenler bir çalışma kâğıdını yeniden oluşturabilir.
 
-## Güncel sürüm (0.4)
+## Güncel sürüm (0.4.1)
 - 20 matematik konusu: denklemler, fonksiyon değerleri, mutlak değer, yüzde, eğim, kesirler, eşitsizlikler, doğru orantı, denklem sistemleri, ikinci dereceden denklemler, üçgen alanı, eksen kesişimleri, EBOB/EKOK, üslü sayılar, köklü ifadeler, aritmetik ortalama, olasılık, dikdörtgen alanı ve çevresi, Pisagor bağıntısı ve aritmetik diziler.
 - 3 zorluk seviyesi, 1–60 soru, açıklamalı çözümler.
 - Telefon ve bilgisayara uyumlu arayüz; A4 çıktı düzeni ve metin dosyası olarak dışa aktarma.
-- Soru üretimi hesap ve sunucu gerektirmez. Gönüllü GitHub kullanım bildirimi isteğe bağlıdır; otomatik ölçüm henüz etkin değildir.
+- Soru üretimi hesap ve sunucu gerektirmez. Gönüllü GitHub kullanım bildirimi isteğe bağlıdır; site istatistikleri yalnızca kullanıcının açık onayıyla GoatCounter üzerinden ölçülebilir.
 
 Bu yapay zekâ desteğiyle geliştirilen bağımsız, erken aşama bir projedir; bir kurumun onayı veya gerçek kullanıcı sayısı iddia edilmez. Konu kapsamı belirli bir sınıfın tüm resmî müfredatını karşılamaz.
 

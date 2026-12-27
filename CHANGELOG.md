@@ -1,5 +1,9 @@
 # Sürüm notları
 
+## 0.4.1 — 2026-12-27
+- GoatCounter hesabı bağlandı; istatistikler yalnızca açık kullanıcı onayı sonrası gönderilir.
+- Pano erişimi ve ölçüm sınırlamaları belgelenir; henüz doğrulanmış toplu veri yoktur.
+
 ## 0.4 — 2026-12-27
 - GitHub Pages canlı site bağlantıları, gönüllü kullanım bildirimi ve açık ölçüm yöntemi.
 - Başarılı kullanıcı işlemlerinin cihazdaki geçici sayımı; isteğe bağlı analitik entegrasyonu, hesap kurulana kadar kapalı.

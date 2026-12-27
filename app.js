@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const state={show:false,questions:[]};
 const usage=WorkshopUsage.createSession();
-const analytics=WorkshopUsage.createAnalytics(''); // Set the verified GoatCounter account name here after setup.
+const analytics=WorkshopUsage.createAnalytics('akademikocedu'); // Public analytics endpoint; no account credentials in source.
 function refreshUsage(){
   $('usage-count').textContent=String(usage.count());
   $('usage-report').href=usage.reportUrl();

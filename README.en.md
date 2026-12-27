@@ -8,7 +8,7 @@ An early-stage, Turkish-language, offline worksheet generator for teachers and s
 - 20 maths topics including fractions, percentages, GCD/LCM, exponents, radicals, statistics, probability, geometry, sequences, linear systems and quadratic equations.
 - Three difficulty levels and 1–60 exercises with worked explanations.
 - Repeatable worksheets from a seed within the same version, mobile-friendly controls, A4 print/PDF and plain-text export.
-- No runtime dependencies for worksheet generation; voluntary public usage reports must not include student information. Automatic analytics is not yet enabled.
+- No runtime dependencies for worksheet generation; voluntary public usage reports must not include student information. Optional GoatCounter analytics requires explicit visitor consent.
 
 ## Run locally
 Download the repository and open `index.html` in a modern browser. Select topics and difficulty, generate a worksheet, and optionally show the worked answers before printing or exporting.
