@@ -2,7 +2,7 @@
 
 An early-stage, Turkish-language, offline worksheet generator for teachers and students. Developed with AI assistance, it aims to reduce repetitive worksheet preparation and make basic maths practice accessible without accounts, backend services or paid subscriptions.
 
-**[Live web app](https://akademikocedu.github.io/akademi-koc-matematik-atolyesi/)** · [Public usage evidence and methodology](USAGE.md)
+**[Live web app](https://akademikocedu.github.io/akademi-koc-matematik-atolyesi/)** · [Public usage evidence and methodology](USAGE.md) · [Public analytics dashboard](https://akademikocedu.goatcounter.com/)
 
 ## Features
 - 20 maths topics including fractions, percentages, GCD/LCM, exponents, radicals, statistics, probability, geometry, sequences, linear systems and quadratic equations.

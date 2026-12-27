@@ -2,7 +2,7 @@
 
 Öğretmenlerin öğrenciler için özgün matematik çalışma kâğıtları ve açıklamalı çözüm anahtarları oluşturabileceği, Türkçe, bağımlılıksız ve çevrimdışı çalışan bir açık kaynak projesi.
 
-**[Canlı uygulamayı aç](https://akademikocedu.github.io/akademi-koc-matematik-atolyesi/)** · [English project overview](README.en.md) · [Sürüm notları](CHANGELOG.md) · [Kullanım ve ölçüm yöntemi](USAGE.md)
+**[Canlı uygulamayı aç](https://akademikocedu.github.io/akademi-koc-matematik-atolyesi/)** · [English project overview](README.en.md) · [Sürüm notları](CHANGELOG.md) · [Kullanım ve ölçüm yöntemi](USAGE.md) · [Herkese açık kullanım istatistikleri](https://akademikocedu.goatcounter.com/)
 
 ## Kullanım
 1. [Canlı siteyi](https://akademikocedu.github.io/akademi-koc-matematik-atolyesi/) açın; hesap veya kurulum gerekmez.
