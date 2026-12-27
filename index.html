@@ -2,18 +2,18 @@
 <html lang="tr">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Öğretmen ve öğrenciler için çevrimdışı matematik çalışma kâğıdı üreticisi."><title>Matematik Atölyesi | Akademi Koç</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="brand"><span class="logo" aria-hidden="true">∑</span><div><strong>AKADEMİ KOÇ</strong><small>Matematik Atölyesi</small></div></div><span class="tag">Açık kaynak · v0.1</span></header>
+<header><div class="brand"><span class="logo" aria-hidden="true">∑</span><div><strong>AKADEMİ KOÇ</strong><small>Matematik Atölyesi</small></div></div><span class="tag">Açık kaynak · v0.2</span></header>
 <main>
 <section class="hero"><h1>Her öğrenciye yeni bir başlangıç.</h1><p>Konularını seç, özgün alıştırmalar üret ve çözümleriyle birlikte yazdır.</p></section>
 <div class="layout">
 <form id="settings" class="controls"><h2>Çalışma kâğıdı</h2><label for="worksheet-title">Başlık</label><input id="worksheet-title" maxlength="80" value="Matematik Alıştırmaları">
-<fieldset><legend>Konular</legend><div id="topics"></div></fieldset>
+<fieldset><legend>Konular</legend><div id="topics"></div><div class="topic-actions"><button id="select-all" type="button" class="secondary">Tümünü seç</button><button id="clear-all" type="button" class="secondary">Temizle</button></div></fieldset>
 <label for="level">Zorluk</label><select id="level"><option value="easy">Başlangıç</option><option value="medium" selected>Orta</option><option value="hard">İleri</option></select>
 <label for="count">Soru sayısı</label><input id="count" type="number" min="1" max="60" value="12" required>
 <label for="seed">Çalışma kodu</label><div class="seed-row"><input id="seed" value="AK-001" maxlength="64" required><button id="random" type="button" class="secondary" title="Yeni çalışma kodu">Yeni kod</button></div><small>Aynı kod ve seçimler aynı soruları üretir.</small>
 <button class="primary" type="submit">Soruları oluştur</button><p id="error" role="alert"></p></form>
-<section class="preview"><div class="toolbar"><div><h2>Önizleme</h2><small id="summary" aria-live="polite"></small></div><div class="actions"><button id="solutions" type="button" class="secondary" aria-pressed="false">Çözümleri göster</button><button id="print" type="button" class="primary">Yazdır / PDF</button></div></div>
-<article class="paper" id="paper"><div class="paper-header"><strong>AKADEMİ KOÇ</strong><h2 id="paper-title"></h2><p>Ad Soyad: ________________________ &nbsp; Tarih: __________</p></div><ol id="questions"></ol><section id="answer-section" hidden><h2>Çözüm anahtarı</h2><ol id="answers"></ol></section></article></section>
+<section class="preview"><div class="toolbar"><div><h2>Önizleme</h2><small id="summary" aria-live="polite"></small></div><div class="actions"><button id="solutions" type="button" class="secondary" aria-pressed="false">Çözümleri göster</button><button id="download" type="button" class="secondary">Metin indir</button><button id="print" type="button" class="primary">Yazdır / PDF</button></div></div>
+<article class="paper" id="paper"><div class="paper-header"><strong>AKADEMİ KOÇ</strong><h2 id="paper-title"></h2><p id="worksheet-meta"></p><p>Ad Soyad: ________________________ &nbsp; Tarih: __________</p></div><ol id="questions"></ol><section id="answer-section" hidden><h2>Çözüm anahtarı</h2><ol id="answers"></ol></section></article></section>
 </div></main><footer>Matematik Atölyesi · Çevrimdışı çalışır; kişisel veri toplamaz. · MIT lisansı</footer>
 <script src="generator.js"></script><script src="app.js"></script>
 </body></html>

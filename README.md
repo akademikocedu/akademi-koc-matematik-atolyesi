@@ -2,21 +2,23 @@
 
 Öğretmenlerin öğrenciler için özgün matematik çalışma kâğıtları ve açıklamalı çözüm anahtarları oluşturabileceği, Türkçe, bağımlılıksız ve çevrimdışı çalışan bir açık kaynak projesi.
 
+[English project overview](README.en.md) · [Sürüm notları](CHANGELOG.md)
+
 ## Kullanım
 1. Bu depoyu indirip arşivi çıkarın.
 2. `index.html` dosyasını güncel bir web tarayıcısında açın.
 3. Konuları, zorluk seviyesini ve soru sayısını seçin.
 4. Soruları oluşturun. İsterseniz çözümleri açın ve Yazdır / PDF ile çıktı alın.
 
-Aynı çalışma kodu, konu sırası, seviye ve soru sayısı aynı soruları üretir. Böylece öğretmenler bir çalışma kâğıdını yeniden oluşturabilir.
+Aynı uygulama sürümü, çalışma kodu, konu sırası, seviye ve soru sayısı aynı soruları üretir. Böylece öğretmenler bir çalışma kâğıdını yeniden oluşturabilir.
 
-## İlk sürüm (0.1)
-- 6 matematik konusu: denklemler, fonksiyon değerleri, mutlak değer, yüzde, eğim ve kesirler.
+## Güncel sürüm (0.2)
+- 12 matematik konusu: denklemler, fonksiyon değerleri, mutlak değer, yüzde, eğim, kesirler, eşitsizlikler, doğru orantı, denklem sistemleri, ikinci dereceden denklemler, üçgen alanı ve eksen kesişimleri.
 - 3 zorluk seviyesi, 1–60 soru, açıklamalı çözümler.
-- Telefon ve bilgisayara uyumlu arayüz; A4 çıktı düzeni.
+- Telefon ve bilgisayara uyumlu arayüz; A4 çıktı düzeni ve metin dosyası olarak dışa aktarma.
 - Sunucu, harici servis, kullanıcı hesabı veya veri toplama yok.
 
-Bu bağımsız bir başlangıç sürümüdür; bir kurumun onayı veya gerçek kullanıcı sayısı iddia edilmez. Konu kapsamı belirli bir sınıfın tüm resmî müfredatını karşılamaz.
+Bu yapay zekâ desteğiyle geliştirilen bağımsız, erken aşama bir projedir; bir kurumun onayı veya gerçek kullanıcı sayısı iddia edilmez. Konu kapsamı belirli bir sınıfın tüm resmî müfredatını karşılamaz.
 
 ## Geliştirme
 `generator.js` soru üretim mantığı, `app.js` arayüz ve `style.css` görsel/çıktı düzenidir. Modern Node.js ile otomatik testleri çalıştırın:
@@ -24,6 +26,9 @@ Bu bağımsız bir başlangıç sürümüdür; bir kurumun onayı veya gerçek k
 ```sh
 node --test tests/generator.test.js
 ```
+
+## Gerçek sınıf kullanımı ve geri bildirim
+Öğretmenler, alıştırmaları öğrencilerine vermeden önce kazanıma, düzeye ve matematiksel doğruluğa göre incelemelidir. Öğrenci kimliği içermeyen sorun ve öneriler Issues üzerinden paylaşılabilir. Henüz doğrulanmış yaygın kullanım veya kullanıcı sayısı bildirmiyoruz.
 
 ## Katkıda bulunma
 Hataları, örnek soru iyileştirmelerini ve yeni konu önerilerini GitHub Issues üzerinden paylaşın. Yeni soru üreticileri için matematiksel doğruluk testleri ekleyin. Öğrenci adı veya başka kişisel bilgiler içeren veri paylaşmayın. Ayrıntılar: [CONTRIBUTING.md](CONTRIBUTING.md).
