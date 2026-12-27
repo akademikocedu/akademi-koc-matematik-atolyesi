@@ -1,6 +1,29 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const state={show:false,questions:[]};
+const usage=WorkshopUsage.createSession();
+const analytics=WorkshopUsage.createAnalytics(''); // Set the verified GoatCounter account name here after setup.
+function refreshUsage(){
+  $('usage-count').textContent=String(usage.count());
+  $('usage-report').href=usage.reportUrl();
+}
+refreshUsage();
+if(analytics.available){
+  $('analytics-panel').hidden=false;
+  $('analytics-allow').addEventListener('click',async()=>{
+    $('analytics-allow').disabled=true;
+    $('analytics-status').textContent='Bağlanıyor…';
+    const enabled=await analytics.enable();
+    $('analytics-allow').disabled=false;
+    $('analytics-allow').hidden=enabled;
+    $('analytics-stop').hidden=!enabled;
+    $('analytics-status').textContent=enabled?'Bu oturum için ölçüm açık.':'Ölçüm başlatılamadı; uygulamayı kullanmaya devam edebilirsin.';
+  });
+  $('analytics-stop').addEventListener('click',()=>{
+    analytics.disable();$('analytics-allow').hidden=false;$('analytics-stop').hidden=true;
+    $('analytics-status').textContent='Ölçüm kapalı. Önceden gönderilen toplu olaylar geri alınmaz.';
+  });
+}
 Object.entries(MathWorkshop.topics).forEach(([id,name])=>{
   const label=document.createElement('label'), input=document.createElement('input');
   input.type='checkbox';input.value=id;input.name='topic';input.checked=['equation','function','absolute'].includes(id);
@@ -23,17 +46,18 @@ function render(){
   $('solutions').setAttribute('aria-pressed',String(state.show));
   $('solutions').textContent=state.show?'Çözümleri gizle':'Çözümleri göster';
 }
-function generate(){
+function generate(trackUsage=false){
   try{
     const selected=Array.from(document.querySelectorAll('input[name=topic]:checked'),e=>e.value);
     const seed=$('seed').value.trim();
     if(!seed)throw new Error('Bir çalışma kodu girin.');
     state.questions=MathWorkshop.generate({selected,level:$('level').value,count:Number($('count').value),seed});state.seed=seed;state.selected=selected;state.level=$('level').selectedOptions[0].textContent;
     $('error').textContent='';render();
+    if(trackUsage){usage.recordWorksheet();refreshUsage();analytics.recordWorksheet();}
   }catch(e){$('error').textContent=e.message;}
 }
-$('settings').addEventListener('submit',event=>{event.preventDefault();generate();});
-$('random').addEventListener('click',()=>{$('seed').value='AK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase();generate();});
+$('settings').addEventListener('submit',event=>{event.preventDefault();generate(true);});
+$('random').addEventListener('click',()=>{$('seed').value='AK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase();generate(true);});
 $('solutions').addEventListener('click',()=>{state.show=!state.show;render();});
 $('select-all').addEventListener('click',()=>document.querySelectorAll('input[name=topic]').forEach(e=>e.checked=true));
 $('clear-all').addEventListener('click',()=>document.querySelectorAll('input[name=topic]').forEach(e=>e.checked=false));

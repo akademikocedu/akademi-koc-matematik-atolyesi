@@ -1,5 +1,10 @@
 # Sürüm notları
 
+## 0.4 — 2026-12-27
+- GitHub Pages canlı site bağlantıları, gönüllü kullanım bildirimi ve açık ölçüm yöntemi.
+- Başarılı kullanıcı işlemlerinin cihazdaki geçici sayımı; isteğe bağlı analitik entegrasyonu, hesap kurulana kadar kapalı.
+- Soru üretim algoritması değişmedi; çalışma kâğıtlarının üretici sürümü 0.3 olarak korunur.
+
 ## 0.3 — 2026-12-27
 - EBOB/EKOK, üslü sayılar, köklü ifadeler, aritmetik ortalama, olasılık, dikdörtgen alanı/çevresi, Pisagor ve aritmetik diziler eklendi.
 - Matematik doğruluğu testleri 20 konuya genişletildi.

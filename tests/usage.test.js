@@ -1,0 +1,7 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {createSession,createAnalytics}=require('../usage.js');
+test('usage counter is per session and starts at zero',()=>{const a=createSession(),b=createSession();a.recordWorksheet();a.recordWorksheet();assert.equal(a.count(),2);assert.equal(b.count(),0);});
+test('report is explicit, prefilled and contains only count not worksheet data',()=>{const a=createSession();a.recordWorksheet();const u=new URL(a.reportUrl());assert.equal(u.origin,'https://github.com');assert.equal(u.searchParams.get('title'),'[Kullanım] ');assert.match(u.searchParams.get('body'),/çalışma kâğıdı: 1/);});
+test('analytics is off without a verified configured account',async()=>{const fake={location:{protocol:'https:',hostname:'akademikocedu.github.io'}};const a=createAnalytics('',fake);assert.equal(a.available,false);assert.equal(await a.enable(),false);a.recordWorksheet();});
+test('analytics only sends fixed events after explicit enable and stops after withdrawal',async()=>{const hits=[];const env={location:{protocol:'https:',hostname:'akademikocedu.github.io'},document:{createElement:()=>({dataset:{}}),head:{append:s=>{env.goatcounter={count:x=>hits.push(x)};s.onload();}}}};const a=createAnalytics('example-site',env);a.recordWorksheet();assert.equal(hits.length,0);assert.equal(await a.enable(),true);a.recordWorksheet();assert.deepEqual(hits.map(x=>x.path),['/akademi-koc-matematik-atolyesi/','worksheet-generated']);a.disable();a.recordWorksheet();assert.equal(hits.length,2);});

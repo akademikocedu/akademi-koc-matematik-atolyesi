@@ -2,7 +2,7 @@
 <html lang="tr">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Öğretmen ve öğrenciler için çevrimdışı matematik çalışma kâğıdı üreticisi."><title>Matematik Atölyesi | Akademi Koç</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="brand"><span class="logo" aria-hidden="true">∑</span><div><strong>AKADEMİ KOÇ</strong><small>Matematik Atölyesi</small></div></div><span class="tag">Açık kaynak · v0.3</span></header>
+<header><div class="brand"><span class="logo" aria-hidden="true">∑</span><div><strong>AKADEMİ KOÇ</strong><small>Matematik Atölyesi</small></div></div><span class="tag">Açık kaynak · v0.4</span></header>
 <main>
 <section class="hero"><h1>Her öğrenciye yeni bir başlangıç.</h1><p>Konularını seç, özgün alıştırmalar üret ve çözümleriyle birlikte yazdır.</p></section>
 <div class="layout">
@@ -14,6 +14,12 @@
 <button class="primary" type="submit">Soruları oluştur</button><p id="error" role="alert"></p></form>
 <section class="preview"><div class="toolbar"><div><h2>Önizleme</h2><small id="summary" aria-live="polite"></small></div><div class="actions"><button id="solutions" type="button" class="secondary" aria-pressed="false">Çözümleri göster</button><button id="download" type="button" class="secondary">Metin indir</button><button id="print" type="button" class="primary">Yazdır / PDF</button></div></div>
 <article class="paper" id="paper"><div class="paper-header"><strong>AKADEMİ KOÇ</strong><h2 id="paper-title"></h2><p id="worksheet-meta"></p><p>Ad Soyad: ________________________ &nbsp; Tarih: __________</p></div><ol id="questions"></ol><section id="answer-section" hidden><h2>Çözüm anahtarı</h2><ol id="answers"></ol></section></article></section>
-</div></main><footer>Matematik Atölyesi · Çevrimdışı çalışır; kişisel veri toplamaz. · MIT lisansı</footer>
-<script src="generator.js"></script><script src="app.js"></script>
+</div>
+<section class="usage-panel" aria-labelledby="usage-title">
+  <div><h2 id="usage-title">Deneyimini paylaş</h2><p>Bu oturumda açıkça oluşturduğun çalışma kâğıtları: <strong id="usage-count" aria-live="polite">0</strong>. Bu sayı yalnızca bu sayfada kalır.</p><p>Projeyi bir derste ya da hazırlıkta denediysen, gönüllü bir kullanım bildirimi bırakabilirsin. GitHub bildirimi herkese açıktır; öğrenci adı, e-posta, okul adı veya başka kişisel bilgi ekleme.</p>
+  <div class="usage-actions"><a class="primary usage-link" id="usage-report" href="https://github.com/akademikocedu/akademi-koc-matematik-atolyesi/issues/new?template=usage-report.md">Kullanım deneyimini bildir</a><a class="secondary usage-link" href="https://github.com/akademikocedu/akademi-koc-matematik-atolyesi/issues?q=is%3Aissue%20%22%5BKullan%C4%B1m%5D%22%20in%3Atitle">Kullanım bildirimleri</a><a class="secondary usage-link" href="https://github.com/akademikocedu/akademi-koc-matematik-atolyesi/blob/main/USAGE.md">Kullanımın nasıl ölçüldüğü</a></div></div>
+  <div id="analytics-panel" hidden><h3>İsteğe bağlı site istatistiği</h3><p>İzin verirsen GoatCounter ziyaret ve başarılı çalışma kâğıdı oluşturma olaylarını toplu olarak ölçer. Hesap, çalışma başlığı, konu/çalışma kodu ve öğrenci bilgisi gönderilmez. Sağlayıcı IP adresini kalıcı olarak saklamadığını belirtir. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Gizlilik bilgileri</a>.</p><div class="usage-actions"><button type="button" class="secondary" id="analytics-allow">Bu oturum için izin ver</button><button type="button" class="secondary" id="analytics-stop" hidden>İzni geri çek</button></div><p id="analytics-status" aria-live="polite">Ölçüm kapalı.</p></div>
+</section>
+</main><footer>Matematik Atölyesi · Ücretsiz · <a href="https://github.com/akademikocedu/akademi-koc-matematik-atolyesi">Kaynak kodu</a> · MIT lisansı</footer>
+<script src="generator.js"></script><script src="usage.js"></script><script src="app.js"></script>
 </body></html>
