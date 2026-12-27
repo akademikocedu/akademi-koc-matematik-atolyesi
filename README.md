@@ -12,8 +12,8 @@
 
 Aynı uygulama sürümü, çalışma kodu, konu sırası, seviye ve soru sayısı aynı soruları üretir. Böylece öğretmenler bir çalışma kâğıdını yeniden oluşturabilir.
 
-## Güncel sürüm (0.2)
-- 12 matematik konusu: denklemler, fonksiyon değerleri, mutlak değer, yüzde, eğim, kesirler, eşitsizlikler, doğru orantı, denklem sistemleri, ikinci dereceden denklemler, üçgen alanı ve eksen kesişimleri.
+## Güncel sürüm (0.3)
+- 20 matematik konusu: denklemler, fonksiyon değerleri, mutlak değer, yüzde, eğim, kesirler, eşitsizlikler, doğru orantı, denklem sistemleri, ikinci dereceden denklemler, üçgen alanı, eksen kesişimleri, EBOB/EKOK, üslü sayılar, köklü ifadeler, aritmetik ortalama, olasılık, dikdörtgen alanı ve çevresi, Pisagor bağıntısı ve aritmetik diziler.
 - 3 zorluk seviyesi, 1–60 soru, açıklamalı çözümler.
 - Telefon ve bilgisayara uyumlu arayüz; A4 çıktı düzeni ve metin dosyası olarak dışa aktarma.
 - Sunucu, harici servis, kullanıcı hesabı veya veri toplama yok.

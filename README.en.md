@@ -3,7 +3,7 @@
 An early-stage, Turkish-language, offline worksheet generator for teachers and students. Developed with AI assistance, it aims to reduce repetitive worksheet preparation and make basic maths practice accessible without accounts, backend services or paid subscriptions.
 
 ## Features
-- 12 maths topics, from fractions and percentages to linear systems and quadratic equations.
+- 20 maths topics including fractions, percentages, GCD/LCM, exponents, radicals, statistics, probability, geometry, sequences, linear systems and quadratic equations.
 - Three difficulty levels and 1–60 exercises with worked explanations.
 - Repeatable worksheets from a seed within the same version, mobile-friendly controls, A4 print/PDF and plain-text export.
 - No runtime dependencies or collection of student information.

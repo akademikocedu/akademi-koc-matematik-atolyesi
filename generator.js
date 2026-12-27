@@ -13,7 +13,15 @@
     system: 'İki bilinmeyenli denklem sistemleri',
     quadratic: 'İkinci dereceden denklemler',
     triangle: 'Üçgende alan',
-    intercept: 'Doğrunun eksenleri kestiği noktalar'
+    intercept: 'Doğrunun eksenleri kestiği noktalar',
+    gcdlcm: 'EBOB ve EKOK',
+    powers: 'Üslü sayılar',
+    roots: 'Köklü ifadeler',
+    mean: 'Aritmetik ortalama',
+    probability: 'Basit olasılık',
+    rectangle: 'Dikdörtgende alan ve çevre',
+    pythagoras: 'Pisagor bağıntısı',
+    sequence: 'Aritmetik diziler'
   };
   function rng(seed) {
     let n = 2166136261;
@@ -112,6 +120,59 @@
       answer='('+x+', 0) ve (0, '+b+')';
       solution='x ekseni için f(x) = 0: '+a+'x = '+(-b)+', x = '+x+'. y ekseni için x = 0: f(0) = '+b+'.';
       data={a,b,x};
+    }else if(topic==='gcdlcm'){
+      const g=r(2,limit), u=r(2,limit+1), v=u+r(1,limit), a=g*u,b=g*v;
+      const ebob=gcd(a,b),ekok=a*b/ebob;
+      prompt=a+' ve '+b+' sayılarının EBOB ve EKOK değerlerini bulunuz.';
+      answer='EBOB = '+ebob+', EKOK = '+ekok;
+      const steps=[];let x=b,y=a;while(y){steps.push(x+' = '+y+' × '+Math.floor(x/y)+' + '+(x%y));[x,y]=[y,x%y];}
+      solution=steps.join('; ')+'. Sıfır kalan elde edildiğindeki bölen EBOB = '+ebob+'. EKOK = '+a+' × '+b+' / '+ebob+' = '+ekok+'.';
+      data={a,b,ebob,ekok};
+    }else if(topic==='powers'){
+      const base=r(2,level==='hard'?9:5),m=r(1,level==='hard'?6:4),n=r(1,level==='easy'?3:5);
+      const e=m+n;
+      prompt=base+'^'+m+' × '+base+'^'+n+' ifadesini tek bir üslü sayı olarak yazınız.';
+      answer=base+'^'+e;
+      solution='Tabanlar aynı olduğunda çarpımda üsler toplanır: '+base+'^('+m+' + '+n+') = '+answer+'.';
+      data={base,m,n,e};
+    }else if(topic==='roots'){
+      const k=r(2,limit),a=r(1,level==='hard'?5:3),b=r(1,level==='hard'?5:3),n=k*k, y=(a+b)*k;
+      prompt=a+'√'+n+' + '+b+'√'+n+' işleminin sonucunu bulunuz.';
+      answer=String(y);
+      solution='√'+n+' = '+k+'. ('+a+' + '+b+') × '+k+' = '+y+'.';
+      data={k,a,b,n,y};
+    }else if(topic==='mean'){
+      const values=Array.from({length:r(3,level==='easy'?4:6)},()=>r(1,limit*3));
+      const sum=values.reduce((a,b)=>a+b,0),n=values.length;
+      prompt=values.join(', ')+' veri grubunun aritmetik ortalamasını bulunuz. Gerekirse kesir olarak yazınız.';
+      answer=frac(sum,n);
+      solution='Verilerin toplamı '+sum+', veri sayısı '+n+'. Ortalama = '+sum+'/'+n+' = '+answer+'.';
+      data={values,sum,n};
+    }else if(topic==='probability'){
+      const red=r(1,limit),blue=r(1,limit),green=r(1,limit),total=red+blue+green, target=r(0,2), counts=[red,blue,green],name=['kırmızı','mavi','yeşil'][target],fav=counts[target];
+      prompt='Bir torbada '+red+' kırmızı, '+blue+' mavi ve '+green+' yeşil özdeş top vardır. Rastgele seçilen bir topun '+name+' olma olasılığı nedir?';
+      answer=frac(fav,total);
+      solution='Tüm eş olasılıklı sonuçların sayısı '+total+', istenen sonuçların sayısı '+fav+'. Olasılık = '+fav+'/'+total+' = '+answer+'.';
+      data={red,blue,green,total,target,fav};
+    }else if(topic==='rectangle'){
+      const w=r(2,limit*2),h=w+r(1,limit),area=w*h,perimeter=2*(w+h);
+      prompt='Kenarları '+w+' cm ve '+h+' cm olan dikdörtgenin alanını ve çevresini bulunuz.';
+      answer=area+' cm², '+perimeter+' cm';
+      solution='Alan = '+w+' × '+h+' = '+area+' cm². Çevre = 2 × ('+w+' + '+h+') = '+perimeter+' cm.';
+      data={w,h,area,perimeter};
+    }else if(topic==='pythagoras'){
+      const m=r(2,level==='easy'?4:level==='medium'?7:10),n=r(1,m-1),k=r(1,level==='easy'?3:level==='medium'?4:6);
+      const a=k*(m*m-n*n),b=k*2*m*n,c=k*(m*m+n*n);
+      prompt='Dik kenarları '+a+' cm ve '+b+' cm olan dik üçgenin hipotenüsü kaç cm?';
+      answer=c+' cm';
+      solution='Pisagor bağıntısından c² = '+a+'² + '+b+'² = '+c*c+'. Uzunluk pozitif olduğundan c = '+c+' cm.';
+      data={a,b,c};
+    }else if(topic==='sequence'){
+      const a=r(-limit,limit),d=nz(-limit,limit),n=r(4,limit+4),y=a+(n-1)*d;
+      prompt='İlk terimi '+a+', ortak farkı '+d+' olan aritmetik dizinin '+n+'. terimi kaçtır?';
+      answer=String(y);
+      solution='aₙ = a₁ + (n − 1) × d = '+par(a)+' + '+(n-1)+' × '+par(d)+' = '+y+'.';
+      data={a,d,n,y};
     }else throw new Error('Bilinmeyen konu');
     return {topic,prompt,answer,solution,data};
   }

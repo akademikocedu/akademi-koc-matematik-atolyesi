@@ -1,5 +1,9 @@
 # Sürüm notları
 
+## 0.3 — 2026-12-27
+- EBOB/EKOK, üslü sayılar, köklü ifadeler, aritmetik ortalama, olasılık, dikdörtgen alanı/çevresi, Pisagor ve aritmetik diziler eklendi.
+- Matematik doğruluğu testleri 20 konuya genişletildi.
+
 ## 0.2 — 2026-12-27
 - Altı yeni soru türü: eşitsizlik, doğru orantı, denklem sistemi, ikinci dereceden denklem, üçgen alanı ve eksen kesişimleri.
 - Tüm konuları seçme/temizleme, çalışma kodunu çıktı üzerinde gösterme ve metin dışa aktarma.

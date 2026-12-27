@@ -18,7 +18,7 @@ function render(){
     answer.append(strong,document.createTextNode(q.solution));$('answers').append(answer);
   });
   $('summary').textContent=questions.length+' soru • Kod: '+state.seed;
-  $('worksheet-meta').textContent='Sürüm: 0.2 • '+questions.length+' soru • '+state.level+' • Kod: '+state.seed+' • Konular: '+state.selected.map(t=>MathWorkshop.topics[t]).join(', ');
+  $('worksheet-meta').textContent='Sürüm: 0.3 • '+questions.length+' soru • '+state.level+' • Kod: '+state.seed+' • Konular: '+state.selected.map(t=>MathWorkshop.topics[t]).join(', ');
   $('answer-section').hidden=!state.show;
   $('solutions').setAttribute('aria-pressed',String(state.show));
   $('solutions').textContent=state.show?'Çözümleri gizle':'Çözümleri göster';
